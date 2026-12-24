@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "alpaca": {
+        "type": "local",
+        "command": ["uvx", "alpaca-mcp-server"],
+        "environment": {
+          "ALPACA_PAPER_TRADE": "true",
+          "ALPACA_API_KEY": "{env:ALPACA_API_KEY}",
+          "ALPACA_SECRET_KEY": "{env:ALPACA_SECRET_KEY}"
+        },
+        "codemode": false,
+        "disabled": true
+      }
+    }
+  },
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "opencode.json*", "effect": "ask" },
+    { "action": "alpaca_*", "resource": "*", "effect": "deny" },
+    { "action": "alpaca_place_stock_order", "resource": "*", "effect": "deny" }
+  ]
+}

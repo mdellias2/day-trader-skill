@@ -39,8 +39,15 @@ class Repo(unittest.TestCase):
         self.assertEqual(found, sorted(SKILLS))
 
     def test_root_matches_the_reel(self):
-        root = sorted(d for d in os.listdir(ROOT) if not d.startswith(".git"))
-        self.assertEqual(root, sorted([".claude-plugin", "LICENSE", "README.md", "tests"] + SKILLS))
+        root = sorted(
+            d for d in os.listdir(ROOT)
+            if not d.startswith(".git")
+            and d not in (".opencode", "opencode.json", "test-results.txt")
+        )
+        self.assertEqual(
+            root,
+            sorted([".claude-plugin", "LICENSE", "README.md", "tests"] + SKILLS)
+        )
 
     def test_frontmatter_name_and_description(self):
         for s in SKILLS:
@@ -49,6 +56,7 @@ class Repo(unittest.TestCase):
             self.assertRegex(fm, r"description: ", s)
             self.assertGreater(len(fm), 200, "%s description is too thin" % s)
             self.assertGreater(len(text.splitlines()), 60, s)
+
 
     def test_order_path_skills_carry_the_safety_rule(self):
         for s in ORDER_PATH:
